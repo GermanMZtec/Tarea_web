@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Dashboard — Mi Proyecto Web</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header id="app-header"></header>
+
+<main class="content">
+  <h1>Dashboard</h1>
+  <p>Panel de control del sistema.</p>
+</main>
+
+<footer id="app-footer"></footer>
+
+<script src="auth.js"></script>
+<script src="components.js"></script>
+<script>
+  requireAuth();
+  renderLayout('private');
+</script>
+</body>
+</html>

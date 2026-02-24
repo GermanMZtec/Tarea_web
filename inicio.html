@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Inicio — Mi Proyecto Web</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header id="app-header"></header>
+
+<main class="content">
+  <h1>Bienvenido al Inicio</h1>
+  <img src="images/logo.png" alt="Imagen principal" class="hero-img">
+  <p>Esta es una página interior del proyecto.</p>
+</main>
+
+<footer id="app-footer"></footer>
+
+<script src="auth.js"></script>
+<script src="components.js"></script>
+<script>
+  requireAuth();
+  renderLayout('private');
+</script>
+</body>
+</html>

@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Login — Mi Proyecto Web</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header id="app-header"></header>
+
+<main class="center-content">
+  <div class="form-box">
+    <h1>Iniciar Sesión</h1>
+    <div id="mensaje" class="mensaje oculto"></div>
+    <form id="loginForm">
+      <label>Usuario</label>
+      <input type="text" id="usuario" required placeholder="Tu nombre de usuario">
+      <label>Contraseña</label>
+      <input type="password" id="contrasena" required placeholder="••••••••">
+      <button type="submit">Ingresar</button>
+    </form>
+    <p class="form-link">¿No tienes cuenta? <a href="registro.html">Regístrate aquí</a></p>
+  </div>
+</main>
+
+<footer id="app-footer"></footer>
+
+<script src="auth.js"></script>
+<script src="components.js"></script>
+<script>
+  if (validarToken()) window.location.href = "inicio.html";
+
+  renderLayout('public');
+
+  document.getElementById("loginForm").addEventListener("submit", function(e) {
+    e.preventDefault();
+    const usuario    = document.getElementById("usuario").value.trim();
+    const contrasena = document.getElementById("contrasena").value;
+    const resultado  = loginUsuario({ usuario, contrasena });
+    mostrarMensaje(resultado.mensaje, resultado.ok ? "exito" : "error");
+    if (resultado.ok) setTimeout(() => window.location.href = "inicio.html", 900);
+  });
+
+  function mostrarMensaje(texto, tipo) {
+    const el = document.getElementById("mensaje");
+    el.textContent = texto;
+    el.className = "mensaje " + tipo;
+  }
+</script>
+</body>
+</html>

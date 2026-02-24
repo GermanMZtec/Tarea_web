@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Perfil — Mi Proyecto Web</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header id="app-header"></header>
+
+<main class="content">
+  <h1>Perfil del Usuario</h1>
+  <div id="info-perfil" class="perfil-card"></div>
+</main>
+
+<footer id="app-footer"></footer>
+
+<script src="auth.js"></script>
+<script src="components.js"></script>
+<script>
+  requireAuth();
+  renderLayout('private');
+
+  // Mostrar datos del token decodificado
+  const token   = sessionStorage.getItem("authToken");
+  const payload = token ? JSON.parse(atob(token.split('.')[1])) : null;
+  const sesion  = getSesion();
+
+  if (sesion && payload) {
+    const expDate = new Date(payload.exp).toLocaleString('es-MX');
+    const iatDate = new Date(payload.iat).toLocaleString('es-MX');
+    document.getElementById("info-perfil").innerHTML = `
+      <p><strong>Nombre:</strong> ${sesion.nombre}</p>
+      <p><strong>Usuario:</strong> @${sesion.usuario}</p>
+      <p><strong>Email:</strong> ${sesion.email}</p>
+      <hr>
+      <p class="token-label">Token de sesión activo</p>
+      <p><strong>Sesión iniciada:</strong> ${iatDate}</p>
+      <p><strong>Expira:</strong> ${expDate}</p>
+      <div class="token-box">${token}</div>
+    `;
+  }
+</script>
+</body>
+</html>
