@@ -11,16 +11,26 @@
 
 <main class="content">
   <h1>Dashboard</h1>
-  <p>Panel de control del sistema.</p>
+  <img id="imagen-pokemon" src="" alt="charizard" width="200">
 </main>
 
 <footer id="app-footer"></footer>
 
 <script src="auth.js"></script>
 <script src="components.js"></script>
-<script>
-  requireAuth();
-  renderLayout('private');
-</script>
-</body>
+  <script>
+   requireAuth();
+   renderLayout('private');
+
+    async function mostrarPokemon() {
+      const respuesta = await fetch('https://pokeapi.co/api/v2/pokemon/charizard');
+      const pokemon   = await respuesta.json();
+
+      document.getElementById('imagen-pokemon').src = pokemon.sprites.front_default;
+    }
+
+   mostrarPokemon();
+  </script>
+
+ </body>
 </html>
