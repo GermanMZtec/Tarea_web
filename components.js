@@ -40,6 +40,7 @@ function _headerPrivate() {
         <a href="inicio.html">Inicio</a>
         <a href="perfil.html">Perfil</a>
         <a href="dashboard.html">Dashboard</a>
+        <a href="batalla.html">Batalla Pokémon</a>
       </nav>
       <div class="user-badge">
         <div class="user-avatar" title="${nombre}">${iniciales}</div>

@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Batalla Pokémon — Mi Proyecto Web</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header id="app-header"></header>
+
+<main class="content">
+  <h1>Batalla Pokémon</h1>
+  <div id="seleccion">
+    <h2>Selecciona tus Pokémon</h2>
+    <input type="text" id="pokemon1" placeholder="Nombre del Pokémon 1">
+    <input type="text" id="pokemon2" placeholder="Nombre del Pokémon 2">
+    <button onclick="iniciarBatalla()">Iniciar Batalla</button>
+  </div>
+  <div id="batalla" style="display:none;">
+    <div id="pokemon-display">
+      <div id="pokemon1-display">
+        <img id="img-pokemon1" src="" alt="Pokémon 1">
+        <p id="vida-pokemon1">Vida: 100%</p>
+      </div>
+      <div id="pokemon2-display">
+        <img id="img-pokemon2" src="" alt="Pokémon 2">
+        <p id="vida-pokemon2">Vida: 100%</p>
+      </div>
+    </div>
+    <div id="log-batalla"></div>
+    <div id="ganador" style="display:none;">
+      <h2>¡Ganador!</h2>
+      <img id="img-ganador" src="" alt="Ganador">
+    </div>
+  </div>
+</main>
+
+<footer id="app-footer"></footer>
+
+<script src="auth.js"></script>
+<script src="components.js"></script>
+<script src="batalla.js"></script>
+<script>
+  requireAuth();
+  renderLayout('private');
+</script>
+
+</body>
+</html>

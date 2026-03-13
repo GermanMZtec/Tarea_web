@@ -201,6 +201,46 @@ main {
   border: 1px solid #f5c6cb;
 }
 
+/* ── BATALLA POKÉMON ────────────────────────────────────────────────────── */
+#pokemon-display {
+  display: flex;
+  justify-content: space-around;
+  margin: 20px 0;
+}
+
+#pokemon1-display, #pokemon2-display {
+  text-align: center;
+}
+
+#pokemon1-display img, #pokemon2-display img {
+  width: 150px;
+  height: 150px;
+}
+
+#log-batalla {
+  background: #fff;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  padding: 10px;
+  max-height: 300px;
+  overflow-y: auto;
+  margin: 20px 0;
+}
+
+#log-batalla p {
+  margin: 5px 0;
+}
+
+#ganador {
+  text-align: center;
+  margin-top: 20px;
+}
+
+#ganador img {
+  width: 200px;
+  height: 200px;
+}
+
 /* ── LINK ENTRE FORMULARIOS ─────────────────────────────────────────────── */
 .form-link {
   text-align: center;
